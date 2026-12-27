@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StudyMate AI — Smart study planner, AI tutor, interactive quizzes, flashcards, and learning analytics.">
+
+    <title>StudyMate AI | Smart Study Workspace</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+    <div class="app-shell">
+
+        <!-- SIDEBAR BACKDROP (MOBILE/TABLET) -->
+        <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+        <!-- SIDEBAR NAVIGATION -->
+        <aside id="appSidebar" class="sidebar" aria-label="Main navigation">
+            <div class="sidebar-brand">
+                <span class="brand-mark" aria-hidden="true">SM</span>
+                <div class="brand-text">
+                    <strong>StudyMate AI</strong>
+                    <span>Smart Study Workspace</span>
+                </div>
+                <button
+                    id="sidebarClose"
+                    class="icon-button mobile-only sidebar-close-btn"
+                    type="button"
+                    aria-label="Close navigation menu"
+                >
+                    <span aria-hidden="true">✕</span>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Workspace sections">
+                <p class="nav-group-label">Overview</p>
+                <a href="#dashboard" class="nav-link active" data-nav-target="dashboard" data-nav-title="Dashboard" aria-current="page">
+                    <span class="nav-icon" aria-hidden="true">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#analytics" class="nav-link" data-nav-target="analytics" data-nav-title="Analytics">
+                    <span class="nav-icon" aria-hidden="true">📈</span>
+                    <span>Analytics</span>
+                </a>
+
+                <p class="nav-group-label">AI Learning Tools</p>
+                <a href="#planner-section" class="nav-link" data-nav-target="planner-section" data-nav-title="AI Study Planner">
+                    <span class="nav-icon" aria-hidden="true">📅</span>
+                    <span>AI Study Planner</span>
+                </a>
+                <a href="#tutor-section" class="nav-link" data-nav-target="tutor-section" data-nav-title="Personal AI Tutor">
+                    <span class="nav-icon" aria-hidden="true">🤖</span>
+                    <span>Personal AI Tutor</span>
+                </a>
+                <a href="#quiz-section" class="nav-link" data-nav-target="quiz-section" data-nav-title="Quiz Generator">
+                    <span class="nav-icon" aria-hidden="true">📝</span>
+                    <span>Quiz Generator</span>
+                </a>
+                <a href="#flashcards" class="nav-link" data-nav-target="flashcards" data-nav-title="Flashcards">
+                    <span class="nav-icon" aria-hidden="true">🃏</span>
+                    <span>Flashcards</span>
+                </a>
+
+                <p class="nav-group-label">Workspace</p>
+                <a href="#history-section" class="nav-link" data-nav-target="history-section" data-nav-title="Study History">
+                    <span class="nav-icon" aria-hidden="true">🕒</span>
+                    <span>Study History</span>
+                </a>
+                <a href="#settings" class="nav-link" data-nav-target="settings" data-nav-title="Settings">
+                    <span class="nav-icon" aria-hidden="true">⚙️</span>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-streak-chip">
+                    <span aria-hidden="true">🔥</span>
+                    <span id="sidebarStreakText">0 day streak</span>
+                </div>
+                <span class="sidebar-tz">IST · UTC+05:30</span>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE COLUMN -->
+        <div class="workspace-column">
+
+            <!-- STICKY TOPBAR -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button
+                        id="sidebarToggle"
+                        class="icon-button mobile-only"
+                        type="button"
+                        aria-label="Open navigation menu"
+                        aria-controls="appSidebar"
+                        aria-expanded="false"
+                    >
+                        <span aria-hidden="true">☰</span>
+                    </button>
+                    <div>
+                        <p class="topbar-eyebrow">StudyMate AI</p>
+                        <h1 id="topbarSectionTitle" class="topbar-title">Dashboard</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <span id="topbarDate" class="topbar-date" aria-label="Current date in IST"></span>
+                    <button id="themeButton" class="theme-button" type="button" aria-pressed="false">
+                        🌙 Dark Mode
+                    </button>
+                </div>
+            </header>
+
+            <main id="mainContent" class="main-content" tabindex="-1">
+
+                <!-- 1. DASHBOARD OVERVIEW -->
+                <section id="dashboard" class="section-block" aria-labelledby="welcomeGreeting">
+
+                    <!-- WELCOME HERO -->
+                    <div class="welcome-banner">
+                        <div class="welcome-copy">
+                            <p class="welcome-eyebrow">Personal Learning Hub</p>
+                            <h2 id="welcomeGreeting">Welcome back to StudyMate AI</h2>
+                            <p id="welcomeSubtitle">Small focused steps every day lead to steady progress.</p>
+                        </div>
+                        <div class="quick-actions" aria-label="Quick access to learning tools">
+                            <a href="#planner-section" class="quick-action-btn" data-quick-focus="subjects">📅 Plan Exam</a>
+                            <a href="#tutor-section" class="quick-action-btn" data-quick-focus="question">🤖 Ask Tutor</a>
+                            <a href="#quiz-section" class="quick-action-btn" data-quick-focus="quizTopic">📝 Take Quiz</a>
+                            <a href="#flashcards" class="quick-action-btn" data-quick-focus="flashcardTopic">🃏 Flashcards</a>
+                        </div>
+                    </div>
+
+                    <!-- DAILY STUDY SUMMARY -->
+                    <div class="daily-summary-strip" aria-label="Today's study summary in IST">
+                        <article class="summary-tile">
+                            <span class="summary-tile-label">Tasks Done Today</span>
+                            <strong id="todayTasksCompleted">0</strong>
+                        </article>
+                        <article class="summary-tile">
+                            <span class="summary-tile-label">Focus Minutes Today</span>
+                            <strong id="todayFocusMinutes">0 min</strong>
+                        </article>
+                        <article class="summary-tile">
+                            <span class="summary-tile-label">Quizzes Today</span>
+                            <strong id="todayQuizAttempts">0</strong>
+                        </article>
+                        <article class="summary-tile">
+                            <span class="summary-tile-label">Cards Reviewed Today</span>
+                            <strong id="todayFlashcardsReviewed">0</strong>
+                        </article>
+                    </div>
+
+                    <!-- CORE KPI STATS -->
+                    <div class="stats-grid">
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span class="stat-icon" aria-hidden="true">📚</span>
+                                <span class="stat-tag">Checklist</span>
+                            </div>
+                            <p>Total Tasks</p>
+                            <h3 id="totalTasks">0</h3>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span class="stat-icon" aria-hidden="true">✅</span>
+                                <span class="stat-tag">Done</span>
+                            </div>
+                            <p>Completed Tasks</p>
+                            <h3 id="completedTasks">0</h3>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span class="stat-icon" aria-hidden="true">🎯</span>
+                                <span class="stat-tag">Overall</span>
+                            </div>
+                            <p>Study Progress</p>
+                            <h3 id="progressPercent">0%</h3>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span class="stat-icon" aria-hidden="true">⏱️</span>
+                                <span class="stat-tag">Pomodoro</span>
+                            </div>
+                            <p>Focus Sessions</p>
+                            <h3 id="focusSessions">0</h3>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span class="stat-icon" aria-hidden="true">🔥</span>
+                                <span class="stat-tag">Total</span>
+                            </div>
+                            <p>Focus Minutes</p>
+                            <h3 id="focusMinutes">0</h3>
+                        </article>
+                    </div>
+
+                    <div class="progress-card-bar">
+                        <div class="progress-label-row">
+                            <span>Overall task completion</span>
+                            <span class="saved-item-meta">Synced with SQLite</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="progressBar" class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <!-- PERSONALIZED INSIGHTS ROW -->
+                    <div class="insights-grid">
+                        <article class="stat-card insight-card">
+                            <div class="insight-head">
+                                <span class="stat-icon" aria-hidden="true">🔥</span>
+                                <span class="insight-pill">IST</span>
+                            </div>
+                            <p>Study Streak</p>
+                            <h3 id="streakCurrent">0 days</h3>
+                            <div id="streakLongest" class="insight-meta">Longest: 0 days</div>
+                            <div id="streakDaysStrip" class="streak-strip" aria-label="Last 7 days study streak in IST"></div>
+                        </article>
+
+                        <article class="stat-card insight-card">
+                            <div class="insight-head">
+                                <span class="stat-icon" aria-hidden="true">📝</span>
+                                <span class="insight-pill">Quizzes</span>
+                            </div>
+                            <p>Quiz Performance</p>
+                            <h3 id="dashQuizAvg">—</h3>
+                            <div id="dashQuizMeta" class="insight-meta">0 attempts · Best: —</div>
+                        </article>
+
+                        <article class="stat-card insight-card">
+                            <div class="insight-head">
+                                <span class="stat-icon" aria-hidden="true">🎯</span>
+                                <span class="insight-pill">Detector</span>
+                            </div>
+                            <p>Weak Topics</p>
+                            <h3 id="dashWeakCount">0</h3>
+                            <div id="dashWeakMeta" class="insight-meta">Need ≥2 attempts per topic</div>
+                        </article>
+
+                        <article class="stat-card insight-card">
+                            <div class="insight-head">
+                                <span class="stat-icon" aria-hidden="true">🃏</span>
+                                <span class="insight-pill">Revision</span>
+                            </div>
+                            <p>Flashcard Progress</p>
+                            <h3 id="dashFlashcardsMastery">0 / 0</h3>
+                            <div id="dashFlashcardsMeta" class="insight-meta">0 need practice</div>
+                            <div class="progress-track mini-progress-track">
+                                <div id="dashFlashcardsBar" class="progress-fill"></div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- CHECKLIST + TIMER/EXAMS SPLIT -->
+                    <div class="dashboard-split">
+
+                        <!-- DAILY TASK CHECKLIST -->
+                        <section id="checklist" class="card" aria-labelledby="checklistHeading">
+                            <div class="card-header-row">
+                                <div class="section-heading">
+                                    <h2 id="checklistHeading">✅ Today's Study Checklist</h2>
+                                    <p>Add, edit, complete, and organize your study goals.</p>
+                                </div>
+                            </div>
+
+                            <form id="taskForm" class="task-form-wrapper">
+                                <div class="task-form">
+                                    <label for="taskInput" class="visually-hidden">New study task</label>
+                                    <input
+                                        type="text"
+                                        id="taskInput"
+                                        placeholder="Example: Revise Machine Learning"
+                                        maxlength="150"
+                                        autocomplete="off"
+                                        required
+                                    >
+                                    <button id="addTaskButton" type="submit" class="primary-button">
+                                        + Add Task
+                                    </button>
+                                </div>
+
+                                <div class="task-meta-inputs">
+                                    <div>
+                                        <label for="taskSubject" class="visually-hidden">Task subject</label>
+                                        <input
+                                            type="text"
+                                            id="taskSubject"
+                                            placeholder="Subject (optional)"
+                                            maxlength="80"
+                                        >
+                                    </div>
+                                    <div>
+                                        <label for="taskPriority" class="visually-hidden">Task priority</label>
+                                        <select id="taskPriority">
+                                            <option value="low">Low Priority</option>
+                                            <option value="medium" selected>Medium Priority</option>
+                                            <option value="high">High Priority</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="taskDueDate" class="visually-hidden">Task due date</label>
+                                        <input type="date" id="taskDueDate">
+                                    </div>
+                                </div>
+                            </form>
+
+                            <p id="taskMessage" class="message" role="status" aria-live="polite"></p>
+                            <div id="taskList" class="task-list"></div>
+                        </section>
+
+                        <!-- RIGHT COLUMN: TIMER & UPCOMING EXAMS -->
+                        <div class="dashboard-side-stack">
+
+                            <!-- UPCOMING EXAMS -->
+                            <section id="upcomingExamsCard" class="card exams-card" aria-labelledby="examsHeading">
+                                <div class="card-header-row">
+                                    <div class="section-heading">
+                                        <h2 id="examsHeading">🎓 Upcoming Exams</h2>
+                                        <p>Exam dates pulled from your saved study plans.</p>
+                                    </div>
+                                </div>
+                                <div id="upcomingExamsList" class="exams-list"></div>
+                            </section>
+
+                            <!-- POMODORO TIMER -->
+                            <section id="timer" class="card timer-card" aria-labelledby="timerHeading">
+                                <div class="section-heading">
+                                    <h2 id="timerHeading">⏱️ Focus Timer</h2>
+                                    <p>Deep focus blocks followed by short breaks.</p>
+                                </div>
+
+                                <div class="timer-ring-box">
+                                    <div id="timerDisplay" class="timer-display" aria-live="off">25:00</div>
+                                </div>
+
+                                <div class="timer-modes" role="group" aria-label="Timer modes">
+                                    <button type="button" class="timer-mode active" data-mode="focus" data-minutes="25">
+                                        🎯 Focus · 25 min
+                                    </button>
+                                    <button type="button" class="timer-mode" data-mode="break" data-minutes="5">
+                                        ☕ Break · 5 min
+                                    </button>
+                                </div>
+
+                                <div class="timer-controls">
+                                    <button id="startTimer" class="primary-button" type="button">▶ Start</button>
+                                    <button id="pauseTimer" class="secondary-button" type="button">⏸ Pause</button>
+                                    <button id="resetTimer" class="secondary-button" type="button">↻ Reset</button>
+                                </div>
+
+                                <p id="timerMessage" class="message timer-message" role="status" aria-live="polite">
+                                    Ready to focus? Press Start!
+                                </p>
+
+                                <div class="focus-activity-section">
+                                    <div class="focus-summary-strip">
+                                        <div class="focus-summary-pill">
+                                            <span class="focus-summary-label">Total Sessions</span>
+                                            <strong id="focusSummaryTotalSessions">0</strong>
+                                        </div>
+                                        <div class="focus-summary-pill">
+                                            <span class="focus-summary-label">Total Minutes</span>
+                                            <strong id="focusSummaryTotalMinutes">0 min</strong>
+                                        </div>
+                                        <div class="focus-summary-pill">
+                                            <span class="focus-summary-label">Today (UTC)</span>
+                                            <strong id="focusSummaryTodayMinutes">0 min</strong>
+                                        </div>
+                                    </div>
+
+                                    <div class="daily-focus-block">
+                                        <div class="daily-focus-header">
+                                            <h3>📅 Daily Focus Activity</h3>
+                                            <span class="saved-item-meta">UTC log</span>
+                                        </div>
+                                        <div id="dailyFocusChart" class="daily-focus-list"></div>
+                                    </div>
+
+                                    <button id="toggleFocusHistoryButton" class="secondary-button full-width-btn" type="button">
+                                        🕒 View Focus History
+                                    </button>
+
+                                    <div id="focusHistoryPanel" class="saved-panel" hidden>
+                                        <p id="focusHistoryMessage" class="message" role="status" aria-live="polite"></p>
+                                        <div id="focusHistoryList" class="saved-list"></div>
+                                    </div>
+                                </div>
+                            </section>
+
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 2. AI LEARNING TOOLS -->
+                <section id="ai-tools" class="section-block" aria-labelledby="aiToolsHeading">
+                    <div class="section-header-bar">
+                        <div class="section-heading">
+                            <h2 id="aiToolsHeading">✨ AI Study Tools</h2>
+                            <p>Plan exams, ask concepts, practice quizzes, summarize notes, and revise flashcards.</p>
+                        </div>
+                    </div>
+
+                    <div class="ai-grid">
+
+                        <!-- AI STUDY PLANNER / EXAM PREP ASSISTANT -->
+                        <article id="planner-section" class="card tool-card" aria-labelledby="plannerHeading">
+                            <div class="tool-card-head">
+                                <span class="tool-icon-badge" aria-hidden="true">📅</span>
+                                <div>
+                                    <h2 id="plannerHeading">AI Exam Preparation Assistant</h2>
+                                    <p>Create a preparation strategy and subject-wise timetable.</p>
+                                </div>
+                            </div>
+
+                            <label for="subjects">Your subjects</label>
+                            <input id="subjects" type="text" placeholder="Machine Learning, Python, DBMS">
+
+                            <div class="form-row-2">
+                                <div>
+                                    <label for="examDate">Next exam date</label>
+                                    <input id="examDate" type="date">
+                                </div>
+                                <div>
+                                    <label for="hours">Study hours / day</label>
+                                    <input id="hours" type="number" min="1" max="16" step="1" value="3">
+                                </div>
+                            </div>
+
+                            <label for="difficult">Most difficult subject</label>
+                            <input id="difficult" type="text" placeholder="Machine Learning">
+
+                            <div class="tool-button-group">
+                                <button id="planButton" class="primary-button" type="button">
+                                    Generate Study Plan
+                                </button>
+                                <button id="togglePlansButton" class="secondary-button" type="button">
+                                    📚 View Saved Plans
+                                </button>
+                            </div>
+
+                            <div id="planResult" class="ai-result" aria-live="polite"></div>
+
+                            <div id="savedPlansPanel" class="saved-panel" hidden>
+                                <p id="savedPlansMessage" class="message" aria-live="polite"></p>
+                                <div id="savedPlansList" class="saved-list"></div>
+                            </div>
+                        </article>
+
+
+                        <!-- PERSONAL AI TUTOR -->
+                        <article id="tutor-section" class="card tool-card" aria-labelledby="tutorHeading">
+                            <div class="tool-card-head">
+                                <span class="tool-icon-badge" aria-hidden="true">🤖</span>
+                                <div>
+                                    <h2 id="tutorHeading">Personal AI Tutor</h2>
+                                    <p>Ask concepts in plain English with examples and practice questions.</p>
+                                </div>
+                            </div>
+
+                            <label for="question">Your question</label>
+                            <textarea
+                                id="question"
+                                rows="6"
+                                placeholder="Explain artificial neural networks in simple words..."
+                            ></textarea>
+                            <p class="field-hint">Tip: Press Ctrl + Enter to ask quickly.</p>
+
+                            <div class="tool-button-group">
+                                <button id="askButton" class="primary-button" type="button">
+                                    Ask AI Tutor
+                                </button>
+                                <button id="toggleTutorHistoryButton" class="secondary-button" type="button">
+                                    💬 View Tutor History
+                                </button>
+                            </div>
+
+                            <div id="tutorResult" class="ai-result" aria-live="polite"></div>
+
+                            <div id="tutorHistoryPanel" class="saved-panel" hidden>
+                                <p id="tutorHistoryMessage" class="message" role="status" aria-live="polite"></p>
+                                <div id="tutorHistoryList" class="saved-list"></div>
+                            </div>
+                        </article>
+
+
+                        <!-- INTERACTIVE QUIZ GENERATOR -->
+                        <article id="quiz-section" class="card tool-card" aria-labelledby="quizHeading">
+                            <div class="tool-card-head">
+                                <span class="tool-icon-badge" aria-hidden="true">📝</span>
+                                <div>
+                                    <h2 id="quizHeading">Interactive AI Quiz</h2>
+                                    <p>Practice multiple-choice questions with instant feedback and review.</p>
+                                </div>
+                            </div>
+
+                            <label for="quizTopic">Quiz topic</label>
+                            <input id="quizTopic" type="text" placeholder="Artificial Neural Networks">
+
+                            <div class="tool-button-group">
+                                <button id="quizButton" class="primary-button" type="button">
+                                    Generate Quiz
+                                </button>
+                                <button id="toggleQuizzesButton" class="secondary-button" type="button">
+                                    🗂️ View Saved Quizzes
+                                </button>
+                            </div>
+
+                            <div id="quizResult" class="ai-result" aria-live="polite"></div>
+                            <div id="interactiveQuizContainer" class="interactive-quiz" hidden></div>
+
+                            <div id="quizScoreBar" class="quiz-score-bar" hidden>
+                                <label for="quizScoreInput">Save your score (0–5, or total score):</label>
+                                <div class="quiz-score-controls">
+                                    <input id="quizScoreInput" type="number" min="0" max="1000" step="1" placeholder="e.g. 4">
+                                    <button id="saveQuizScoreButton" class="secondary-button" type="button">Save Score</button>
+                                </div>
+                                <p id="quizScoreMessage" class="message" role="status" aria-live="polite"></p>
+                            </div>
+
+                            <div id="savedQuizzesPanel" class="saved-panel" hidden>
+                                <p id="quizStatsSummary" class="saved-summary"></p>
+                                <p id="savedQuizzesMessage" class="message" aria-live="polite"></p>
+                                <div id="savedQuizzesList" class="saved-list"></div>
+                            </div>
+                        </article>
+
+
+                        <!-- NOTES SUMMARIZER -->
+                        <article id="summary-section" class="card tool-card" aria-labelledby="summaryHeading">
+                            <div class="tool-card-head">
+                                <span class="tool-icon-badge" aria-hidden="true">📖</span>
+                                <div>
+                                    <h2 id="summaryHeading">Notes Summarizer</h2>
+                                    <p>Turn lengthy lecture notes into concise revision points.</p>
+                                </div>
+                            </div>
+
+                            <label for="notes">Your study notes</label>
+                            <textarea
+                                id="notes"
+                                rows="7"
+                                placeholder="Paste your study notes here..."
+                            ></textarea>
+                            <p id="notesCountHint" class="field-hint">0 characters</p>
+
+                            <div class="tool-button-group single-btn">
+                                <button id="summaryButton" class="primary-button" type="button">
+                                    Summarize Notes
+                                </button>
+                            </div>
+
+                            <div id="summaryResult" class="ai-result" aria-live="polite"></div>
+                        </article>
+
+                    </div>
+
+
+                    <!-- AI FLASHCARD GENERATOR -->
+                    <article id="flashcards" class="card tool-card flashcard-card" aria-labelledby="flashcardsHeading">
+                        <div class="history-header">
+                            <div class="tool-card-head">
+                                <span class="tool-icon-badge" aria-hidden="true">🃏</span>
+                                <div>
+                                    <h2 id="flashcardsHeading">AI Flashcard Generator</h2>
+                                    <p>Flip cards to test recall, navigate smoothly, and track mastery in SQLite.</p>
+                                </div>
+                            </div>
+
+                            <button id="toggleSavedDecksButton" class="secondary-button" type="button">
+                                📚 View Saved Decks
+                            </button>
+                        </div>
+
+                        <div class="flashcard-form">
+                            <div class="flashcard-field">
+                                <label for="flashcardTopic">Topic</label>
+                                <input id="flashcardTopic" type="text" maxlength="200" placeholder="Neural Networks Basics">
+                            </div>
+                            <div class="flashcard-field">
+                                <label for="flashcardSubject">Subject (optional)</label>
+                                <input id="flashcardSubject" type="text" maxlength="80" placeholder="Machine Learning">
+                            </div>
+                            <div class="flashcard-field flashcard-count-field">
+                                <label for="flashcardCount">Cards (3–12)</label>
+                                <input id="flashcardCount" type="number" min="3" max="12" step="1" value="6">
+                            </div>
+                            <div class="flashcard-field flashcard-submit-field">
+                                <button id="generateFlashcardsButton" class="primary-button" type="button">
+                                    Generate Flashcards
+                                </button>
+                            </div>
+                        </div>
+
+                        <details class="manual-deck-details">
+                            <summary>+ Create a manual flashcard deck</summary>
+                            <form id="manualDeckForm" class="manual-deck-form">
+                                <div class="task-meta-inputs">
+                                    <div>
+                                        <label for="manualDeckTopic" class="visually-hidden">Manual deck topic</label>
+                                        <input id="manualDeckTopic" type="text" maxlength="200" placeholder="Deck topic (required)" required>
+                                    </div>
+                                    <div>
+                                        <label for="manualDeckSubject" class="visually-hidden">Manual deck subject</label>
+                                        <input id="manualDeckSubject" type="text" maxlength="80" placeholder="Subject (optional)">
+                                    </div>
+                                    <button id="saveManualDeckButton" class="secondary-button" type="submit">Save Manual Deck</button>
+                                </div>
+                                <label for="manualDeckCardsInput" class="visually-hidden">Manual flashcards</label>
+                                <textarea id="manualDeckCardsInput" rows="4" placeholder="One card per line using Q | A format, e.g.:&#10;What is overfitting? | When a model memorizes training data and performs poorly on new data.&#10;What does SQL stand for? | Structured Query Language."></textarea>
+                            </form>
+                        </details>
+
+                        <p id="flashcardMessage" class="message" role="status" aria-live="polite"></p>
+
+                        <div id="flashcardStage" class="flashcard-stage" hidden tabindex="0" aria-label="Active flashcard study deck. Press Space to flip, Left and Right arrows to navigate.">
+                            <div class="flashcard-stage-header">
+                                <div>
+                                    <h3 id="activeDeckTitle"></h3>
+                                    <p id="activeDeckMeta" class="saved-item-meta"></p>
+                                </div>
+                                <span id="flashcardCounter" class="task-badge">Card 1 of 1</span>
+                            </div>
+
+                            <div class="progress-track flashcard-progress-track" aria-hidden="true">
+                                <div id="flashcardProgressBar" class="progress-fill"></div>
+                            </div>
+
+                            <div class="flashcard-flip-scene">
+                                <button
+                                    id="flashcardCard"
+                                    type="button"
+                                    class="flashcard-flip-card"
+                                    aria-pressed="false"
+                                    aria-label="Flip flashcard"
+                                >
+                                    <span class="flashcard-face flashcard-front">
+                                        <span class="flashcard-face-label">Question · Click or press Space to flip</span>
+                                        <span id="flashcardQuestionText" class="flashcard-face-text"></span>
+                                    </span>
+                                    <span class="flashcard-face flashcard-back">
+                                        <span class="flashcard-face-label">Answer · Click to flip back</span>
+                                        <span id="flashcardAnswerText" class="flashcard-face-text"></span>
+                                    </span>
+                                </button>
+                            </div>
+
+                            <div class="flashcard-controls">
+                                <button id="prevFlashcardButton" class="secondary-button" type="button">← Previous</button>
+                                <button id="flipFlashcardButton" class="secondary-button" type="button">↻ Flip Card</button>
+                                <button id="nextFlashcardButton" class="secondary-button" type="button">Next →</button>
+                            </div>
+
+                            <div class="flashcard-mark-controls">
+                                <span id="flashcardStatusBadge" class="task-badge">Unseen</span>
+                                <button id="markKnownButton" class="primary-button mark-known-btn" type="button">✓ Known</button>
+                                <button id="markPracticeButton" class="secondary-button mark-practice-btn" type="button">↻ Need Practice</button>
+                            </div>
+                        </div>
+
+                        <div id="savedDecksPanel" class="saved-panel" hidden>
+                            <p id="savedDecksMessage" class="message" role="status" aria-live="polite"></p>
+                            <div id="savedDecksList" class="saved-list"></div>
+                        </div>
+                    </article>
+                </section>
+
+
+                <!-- 3. STUDY ANALYTICS & WEAK TOPIC DETECTOR -->
+                <section id="analytics" class="section-block" aria-labelledby="analyticsHeading">
+                    <div class="section-header-bar">
+                        <div class="section-heading">
+                            <h2 id="analyticsHeading">📈 Study Analytics</h2>
+                            <p>Live charts generated strictly from your saved SQLite study records (IST).</p>
+                        </div>
+                        <button id="refreshAnalyticsButton" class="secondary-button" type="button">
+                            ↻ Refresh Charts
+                        </button>
+                    </div>
+
+                    <div class="analytics-grid">
+                        <article class="card chart-card">
+                            <div class="chart-card-head">
+                                <h3>Weekly Study Activity</h3>
+                                <span class="saved-item-meta">Last 7 days · IST</span>
+                            </div>
+                            <div id="weeklyActivityChart" class="chart-container" aria-label="Weekly study activity bar chart"></div>
+                        </article>
+
+                        <article class="card chart-card">
+                            <div class="chart-card-head">
+                                <h3>Focus Time</h3>
+                                <span class="saved-item-meta">Minutes per day · IST</span>
+                            </div>
+                            <div id="focusTimeChart" class="chart-container" aria-label="Daily focus time bar chart"></div>
+                        </article>
+
+                        <article class="card chart-card">
+                            <div class="chart-card-head">
+                                <h3>Quiz Performance</h3>
+                                <span class="saved-item-meta">Recent attempts (%)</span>
+                            </div>
+                            <div id="quizPerformanceChart" class="chart-container" aria-label="Quiz performance trend chart"></div>
+                        </article>
+
+                        <article class="card chart-card">
+                            <div class="chart-card-head">
+                                <h3>Task Completion</h3>
+                                <span class="saved-item-meta">Status & priority</span>
+                            </div>
+                            <div id="taskCompletionChart" class="chart-container" aria-label="Task completion chart"></div>
+                        </article>
+                    </div>
+
+                    <article class="card chart-card streak-calendar-card">
+                        <div class="chart-card-head">
+                            <div>
+                                <h3>Study Streak Calendar</h3>
+                                <span id="streakCalendarSummary" class="saved-item-meta">Last 28 days · IST (UTC+05:30)</span>
+                            </div>
+                            <div class="heatmap-legend" aria-hidden="true">
+                                <span>Less</span>
+                                <span class="heatmap-swatch level-0"></span>
+                                <span class="heatmap-swatch level-1"></span>
+                                <span class="heatmap-swatch level-2"></span>
+                                <span class="heatmap-swatch level-3"></span>
+                                <span>More</span>
+                            </div>
+                        </div>
+                        <div id="streakCalendarGrid" class="streak-calendar-grid" aria-label="28-day study streak calendar heatmap"></div>
+                    </article>
+
+                    <!-- WEAK TOPIC DETECTOR -->
+                    <article id="weak-topics" class="card weak-topics-card" aria-labelledby="weakTopicsHeading">
+                        <div class="history-header">
+                            <div class="section-heading">
+                                <h2 id="weakTopicsHeading">🎯 Weak Topic Detector</h2>
+                                <p>Analyzes completed quiz attempts (requires at least 2 attempts per topic before labeling strengths or weaknesses).</p>
+                            </div>
+                            <button id="refreshWeakTopicsButton" class="secondary-button" type="button">
+                                ↻ Refresh Analysis
+                            </button>
+                        </div>
+
+                        <div id="weakTopicsRecommendations" class="recommendations-box"></div>
+                        <div id="weakTopicsGrid" class="weak-topics-grid"></div>
+                    </article>
+                </section>
+
+
+                <!-- 4. STUDY HISTORY -->
+                <section id="history-section" class="section-block" aria-labelledby="historyHeading">
+                    <div class="card history-card">
+                        <div class="history-header">
+                            <div class="section-heading">
+                                <h2 id="historyHeading">🕒 Study History</h2>
+                                <p>Review previously saved tutor answers, plans, quizzes, flashcards, and summaries.</p>
+                            </div>
+
+                            <div class="history-controls">
+                                <label for="historyFilter" class="visually-hidden">Filter AI history by feature</label>
+                                <select id="historyFilter">
+                                    <option value="">All Features</option>
+                                    <option value="tutor">AI Tutor</option>
+                                    <option value="planner">Study Planner</option>
+                                    <option value="quiz">Quiz Generator</option>
+                                    <option value="flashcards">Flashcard Generator</option>
+                                    <option value="summary">Notes Summarizer</option>
+                                </select>
+
+                                <button id="toggleHistoryButton" class="secondary-button" type="button">
+                                    Show History
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="historyPanel" class="saved-panel" hidden>
+                            <p id="historyMessage" class="message" role="status" aria-live="polite"></p>
+                            <div id="historyList" class="saved-list"></div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 5. SETTINGS -->
+                <section id="settings" class="section-block" aria-labelledby="settingsHeading">
+                    <div class="card settings-card">
+                        <div class="section-heading">
+                            <h2 id="settingsHeading">⚙️ Settings</h2>
+                            <p>Customize appearance and view workspace configuration.</p>
+                        </div>
+
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <div>
+                                    <h3>Appearance</h3>
+                                    <p class="saved-item-meta">Theme preference is saved in your browser.</p>
+                                </div>
+                                <div class="theme-segmented" role="group" aria-label="Color theme">
+                                    <button id="settingsLightBtn" type="button" class="secondary-button" aria-pressed="true">☀️ Light</button>
+                                    <button id="settingsDarkBtn" type="button" class="secondary-button" aria-pressed="false">🌙 Dark</button>
+                                </div>
+                            </div>
+
+                            <div class="setting-item">
+                                <div>
+                                    <h3>Motion Preference</h3>
+                                    <p class="saved-item-meta">Animations automatically honor your device settings.</p>
+                                </div>
+                                <span id="settingsMotionStatus" class="task-badge">Standard motion</span>
+                            </div>
+
+                            <div class="setting-item">
+                                <div>
+                                    <h3>Timezone</h3>
+                                    <p class="saved-item-meta">Streaks, charts, and daily summaries use Indian Standard Time.</p>
+                                </div>
+                                <span class="task-badge">IST · UTC+05:30</span>
+                            </div>
+
+                            <div class="setting-item">
+                                <div>
+                                    <h3>SQLite Database Summary</h3>
+                                    <p id="settingsDbSummary" class="saved-item-meta">Loading record counts...</p>
+                                </div>
+                                <span class="task-badge">Local SQLite</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            <footer class="app-footer">
+                <p>StudyMate AI — Plan smarter, learn faster, achieve more ✨</p>
+            </footer>
+
+        </div>
+    </div>
+</body>
+</html>
